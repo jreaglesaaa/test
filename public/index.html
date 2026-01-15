@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body style="background:black;color:white;text-align:center">
+<h1>🎄 Christmas Tree</h1>
+<button onclick="set('on')">ON</button>
+<button onclick="set('off')">OFF</button>
+<p id="status"></p>
+
+<script>
+async function set(s) {
+  await fetch(`/toggle/${s}`);
+  update();
+}
+
+async function update() {
+  const r = await fetch('/status');
+  const j = await r.json();
+  status.textContent = j.on ? 'ON 🎄' : 'OFF ❄️';
+}
+update();
+</script>
+</body>
+</html>
